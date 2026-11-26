@@ -1,0 +1,49 @@
+{
+ "_comment": "BuildingData. Every building takes one roof cell. 'nearby' means on the same roof or on a roof one built bridge away. Houses are what the district is for; the others make houses happy (each gives one of the happiness reasons) and shops and cafes turn residents into coins - but only while there is a route to the Commons.",
+ "buildings": [
+  {
+   "id": "house",
+   "name": "House",
+   "cost": 15,
+   "residents": 3,
+   "start": true,
+   "blurb": "Home for three. Happier with a garden, water and somewhere to eat nearby."
+  },
+  {
+   "id": "garden",
+   "name": "Garden",
+   "cost": 10,
+   "gives": "green",
+   "start": true,
+   "blurb": "Fresh air for the houses nearby."
+  },
+  {
+   "id": "shop",
+   "name": "Shop",
+   "cost": 25,
+   "gives": "food",
+   "income_per_resident": 1.5,
+   "cap": 50,
+   "start": true,
+   "blurb": "Feeds the houses nearby, and earns coins from every resident with a route to it."
+  },
+  {
+   "id": "water",
+   "name": "Water Tower",
+   "cost": 20,
+   "gives": "water",
+   "start": false,
+   "blurb": "Running water for the houses nearby."
+  },
+  {
+   "id": "cafe",
+   "name": "Cafe",
+   "cost": 30,
+   "gives": "food",
+   "income_per_resident": 0.75,
+   "cap": 30,
+   "start": false,
+   "blurb": "Feeds the houses nearby and earns a little. Opens with Canal Heights."
+  }
+ ]
+}

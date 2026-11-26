@@ -1,0 +1,17 @@
+Rooftop Republic balance report. Game time in minutes:seconds. The reference player (scripts/game/city_pilot.gd) checks every 2 seconds and does whatever it can afford. SHORT VISITS plays three minutes, then stays away three hours (two of which count), again and again.
+
+  1:08  quest 'First commute' done (+15 coins)
+  8:12  quest 'Open for business' done (+10 coins, opens steel)
+  10:02  quest 'Happy homes' done (+20 coins, opens water)
+  10:02  district Old Quarter complete (+40 coins, opens cafe, district:canal_heights)
+  15:04  district Canal Heights complete (+60 coins)
+STRAIGHT THROUGH: finished in 15:04; 78 actions; built 15 buildings and 11 bridges; happiness 80 / 80; coins left 60
+
+  1:08  quest 'First commute' done (+15 coins)
+  182:58  quest 'Open for business' done (+10 coins, opens steel)
+  183:12  quest 'Happy homes' done (+20 coins, opens water)
+  183:12  district Old Quarter complete (+40 coins, opens cafe, district:canal_heights)
+  365:56  district Canal Heights complete (+60 coins)
+SHORT VISITS: finished in 365:56 over 3 visits; 52 actions; built 15 buildings and 11 bridges; happiness 80 / 80; coins left 110
+
+RESULT: the reference player finished in every style

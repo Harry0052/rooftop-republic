@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Adaptive icon background: evening sky over far roofs. Original artwork. -->
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D9B0"/><stop offset="0.7" stop-color="#F6F2E8"/><stop offset="1" stop-color="#C9D3D6"/></linearGradient></defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <circle cx="790" cy="200" r="90" fill="#FFE3B0"/>
+  <path d="M 0 760 L 0 640 L 60 640 L 60 600 L 140 600 L 140 660 L 230 660 L 230 590 L 320 590 L 320 690 L 420 690 L 420 620 L 520 620 L 520 680 L 640 680 L 640 600 L 720 600 L 720 650 L 830 650 L 830 580 L 920 580 L 920 640 L 1024 640 L 1024 760 Z" fill="#7C8E9C" opacity="0.25"/>
+</svg>

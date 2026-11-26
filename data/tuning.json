@@ -1,0 +1,33 @@
+{
+ "_comment": "All balance numbers. Times in seconds, money in coins.",
+ "start_coins": 45,
+ "refund": 0.5,
+ "bridges": {
+  "rope": {
+   "cost": 10,
+   "max_gap": 1,
+   "name": "Rope bridge"
+  },
+  "steel": {
+   "cost": 25,
+   "max_gap": 2,
+   "name": "Steel bridge"
+  }
+ },
+ "happiness": {
+  "base": 20,
+  "connected": 20,
+  "green": 20,
+  "water": 20,
+  "food": 20,
+  "good": 70
+ },
+ "income_minutes_cap": 120,
+ "away_notice": 60,
+ "daily_gift": 25,
+ "commuters_per_house": 2,
+ "market": {
+  "per_minute": 2,
+  "cap": 20
+ }
+}

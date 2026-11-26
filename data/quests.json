@@ -1,0 +1,8 @@
+{
+ "_comment": "District objectives. Quests are checked in order of the list but any can complete at any time; each pays once.",
+ "quests": [
+  {"id": "first_bridge", "title": "First commute", "text": "Build a bridge from the Commons to another roof.", "need": {"bridges": 1}, "reward": {"coins": 15}},
+  {"id": "happy_homes", "title": "Happy homes", "text": "Make 6 residents happy (70 or more).", "need": {"happy_residents": 6}, "reward": {"coins": 20, "unlocks": ["water"]}},
+  {"id": "open_for_business", "title": "Open for business", "text": "Collect 40 coins from shops and cafes.", "need": {"collected": 40}, "reward": {"coins": 10, "unlocks": ["steel"]}}
+ ]
+}

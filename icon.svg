@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Rooftop Republic icon: two rooftops joined by a bridge, with commuters, a house and a tree. Original artwork. -->
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D9B0"/><stop offset="0.7" stop-color="#F6F2E8"/><stop offset="1" stop-color="#C9D3D6"/></linearGradient></defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <circle cx="790" cy="200" r="90" fill="#FFE3B0"/>
+  <path d="M 0 760 L 0 640 L 60 640 L 60 600 L 140 600 L 140 660 L 230 660 L 230 590 L 320 590 L 320 690 L 420 690 L 420 620 L 520 620 L 520 680 L 640 680 L 640 600 L 720 600 L 720 650 L 830 650 L 830 580 L 920 580 L 920 640 L 1024 640 L 1024 760 Z" fill="#7C8E9C" opacity="0.25"/>
+
+  <g stroke-linejoin="round">
+    <!-- left roof block -->
+    <path d="M 150 560 L 400 685 L 400 1024 L 150 1024 Z" fill="#C98A6A"/>
+    <path d="M 400 685 L 520 625 L 520 1024 L 400 1024 Z" fill="#A86C52"/>
+    <path d="M 150 560 L 270 500 L 520 625 L 400 685 Z" fill="#E9DCC4"/>
+    <!-- right roof block, taller -->
+    <path d="M 600 470 L 760 550 L 760 1024 L 600 1024 Z" fill="#8FA9B8"/>
+    <path d="M 760 550 L 900 480 L 900 1024 L 760 1024 Z" fill="#6F8B9C"/>
+    <path d="M 600 470 L 740 400 L 900 480 L 760 550 Z" fill="#E3E6DC"/>
+    <!-- windows -->
+    <g fill="#8E4C3A"><rect x="200" y="700" width="34" height="44"/><rect x="290" y="745" width="34" height="44"/><rect x="200" y="830" width="34" height="44"/><rect x="290" y="875" width="34" height="44"/></g>
+    <g fill="#5C7584"><rect x="630" y="590" width="30" height="42"/><rect x="700" y="625" width="30" height="42"/><rect x="630" y="710" width="30" height="42"/><rect x="700" y="745" width="30" height="42"/></g>
+    <!-- the bridge -->
+    <path d="M 455 600 L 650 505 L 668 540 L 473 635 Z" fill="#B8875A"/>
+    <path d="M 450 560 Q 555 545 650 470" fill="none" stroke="#6E5440" stroke-width="10"/>
+    <g stroke="#273D4C" stroke-width="10" stroke-linecap="round"><line x1="455" y1="600" x2="450" y2="560"/><line x1="650" y1="505" x2="650" y2="470"/></g>
+    <!-- commuters -->
+    <g><line x1="525" y1="580" x2="525" y2="548" stroke="#E3735E" stroke-width="16" stroke-linecap="round"/><circle cx="525" cy="532" r="11" fill="#F3D2B3"/></g>
+    <g><line x1="585" y1="550" x2="585" y2="518" stroke="#1E8C83" stroke-width="16" stroke-linecap="round"/><circle cx="585" cy="502" r="11" fill="#F3D2B3"/></g>
+    <!-- a house on the left roof -->
+    <path d="M 250 590 L 330 630 L 330 545 L 250 505 Z" fill="#E7D6B8"/>
+    <path d="M 330 630 L 400 595 L 400 510 L 330 545 Z" fill="#CDB894"/>
+    <path d="M 238 512 L 330 557 L 335 470 L 285 440 Z" fill="#E3735E"/>
+    <path d="M 412 515 L 330 557 L 335 470 L 370 452 Z" fill="#B8664E"/>
+    <rect x="352" y="545" width="28" height="30" fill="#EFC17B" transform="skewY(-26) translate(0 170)"/>
+    <!-- a tree on the right roof -->
+    <line x1="800" y1="470" x2="800" y2="420" stroke="#6E5440" stroke-width="14"/>
+    <circle cx="800" cy="385" r="52" fill="#5E9E87"/>
+    <circle cx="782" cy="365" r="28" fill="#8FC7B3"/>
+  </g>
+</svg>

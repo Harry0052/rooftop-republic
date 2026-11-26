@@ -1,0 +1,55 @@
+{
+	"title": "Rooftop Republic",
+	"sweeps": [
+		{"label": "Whole game by the reference player, straight through", "file": "docs/city_report.txt", "prefixes": ["STRAIGHT THROUGH"], "ok_pattern": "finished in"},
+		{"label": "Whole game in short visits with hours away in between", "file": "docs/city_report.txt", "prefixes": ["SHORT VISITS"], "ok_pattern": "finished in"},
+		{"label": "Balance report result", "file": "docs/city_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "the reference player finished in every style"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Cannot build across unconnected nodes.",
+			"tests": ["test_city.gd::test_t01_cannot_build_across_unconnected_nodes", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["the house is not built on Bakers Row", "no coins were spent", "no bridge from Chimney Top to Bakers Row"]},
+		{"id": "T02", "text": "Removing bridge recalculates route.",
+			"tests": ["test_city.gd::test_t02_removing_a_bridge_recalculates_the_route"],
+			"bot": ["the bridge's sheet warns what it would cut off", "Chimney Top lost its route", "and the house there no longer has one", "Chimney Top has a route again, through Clock Lane"]},
+		{"id": "T03", "text": "No disconnected building falsely generates shop income.",
+			"tests": ["test_city.gd::test_t03_a_disconnected_shop_earns_nothing", "test_city.gd::test_random_play_never_breaks_the_city"],
+			"bot": ["ten minutes later it has earned nothing", "its sheet says it is closed", "and the shop earns again"]},
+		{"id": "T04", "text": "Negative currency prevented.",
+			"tests": ["test_city.gd::test_t04_coins_never_go_negative", "test_city.gd::test_random_play_never_breaks_the_city"],
+			"bot": ["a garden with 3 coins is refused and the coins stay at 3", "so is a bridge"]},
+		{"id": "T05", "text": "Save and reload maintain bridge graph.",
+			"tests": ["test_city.gd::test_t05_save_and_reload_keep_the_bridge_graph", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["save is flushed on background, bridges and all (T05)", "both districts are complete in the save file"]},
+		{"id": "T06", "text": "UI zoom does not shift touch targets.",
+			"tests": ["test_view.gd::test_t06_zoom_does_not_shift_touch_targets", "test_view.gd::test_the_screen_and_the_plane_are_inverse", "test_view.gd::test_zooming_keeps_the_point_under_the_fingers"],
+			"bot": ["two fingers apart zoom in", "tapping the house where it is now drawn opens that house", "a card dropped at this zoom lands on the cell under it"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["a new player is offered PLAY"]},
+		{"case": "First tutorial", "bot": ["a first visit starts in TUTORIAL state", "the tutorial is over after three actions", "tutorial completion is saved"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'application paused' notification is sent during play. A real call needs a device.", "bot": ["backgrounding the app pauses the city"]},
+		{"case": "App background then resume", "bot": ["backgrounding the app pauses the city", "save is flushed on background", "a welcome-back note says what the city earned"], "tests": ["test_kit.gd::test_flush_saves_every_change_even_without_commit", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Rapid double tapping", "how": "Collecting takes whole coins once (a second tap finds less than a coin); quests and districts pay through a done-list checked twice in a row; the daily gift once per day; random presses are part of the soak.", "tests": ["test_city.gd::test_quests_pay_once_and_unlock_what_they_say", "test_city.gd::test_a_district_goal_completes_once_and_opens_the_next", "test_city.gd::test_random_play_never_breaks_the_city"], "bot": ["tapping it collects what it held", "the daily gift pays once"], "soak": true},
+		{"case": "Swipe off-screen", "how": "A card or a bridge dropped on nothing builds nothing and spends nothing; the soak drags touches past the edges of the screen.", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings; layouts are checked from 9:16 phones to a 3:4 tablet. Rotating a real device is in the manual plan.", "sizes": 4, "tests": ["test_view.gd::test_the_whole_district_fits_at_zoom_one"]},
+		{"case": "30 fps vs 60 fps", "how": "The rules are told the time; earnings stepped at 1/60 s, 1/30 s, 1/4 s, 1 s and 90 s must agree.", "tests": ["test_city.gd::test_the_same_time_gives_the_same_city_at_any_step"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"], "bot": ["reduce-motion toggle switches on", "dragging the SFX slider lowers the volume"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission; every check here ran offline.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_city.gd::test_broken_save_data_is_repaired", "test_city.gd::test_repair_leaves_a_sound_city_alone"]},
+		{"case": "Full replay / reset", "how": "Reset progress (Settings) starts a new city with the starting coins and keeps the settings.", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "Quest and district checks run twice in a row: the second finds nothing left to give; demolishing twice gives back once.", "tests": ["test_city.gd::test_quests_pay_once_and_unlock_what_they_say", "test_city.gd::test_a_district_goal_completes_once_and_opens_the_next", "test_city.gd::test_placing_follows_the_grid"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Device clock set back", "how": "Extra to the blueprint's list: a clock moved backwards must lose nothing and gain nothing.", "tests": ["test_city.gd::test_time_away_counts_for_at_most_two_hours"]},
+		{"case": "No way to get stuck", "how": "Extra to the blueprint's list: the street market always earns, refunds give half back, and the game can be finished after 6,000 random actions or a damaged save.", "tests": ["test_city.gd::test_random_play_never_breaks_the_city", "test_city.gd::test_the_reference_player_finishes_the_game", "test_city.gd::test_broken_save_data_is_repaired"], "bot": ["both districts are complete"]}
+	],
+	"not_tested": [
+		"Play on a physical phone or tablet: how dragging cards and bridges and pinching feel under real fingers, whether small buildings are easy to tap, real frame rate, heat and battery, real notches. The play-throughs use scripted touches on a software renderer.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"Real waiting. Time away was acted out by moving the game's clock.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Device rotation, incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}
